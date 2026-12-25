@@ -34,7 +34,7 @@
 #include "tb.h"
 #include "rmobprobe.h"
 
-#define DEFAULT_PATH "/mnt/ssd-0/rMob:/mnt/hdd-0/dto:/mnt/hdd-1/xtra"
+#define DEFAULT_PATH "/mnt/ssd-0/rMob:/mnt/ssd-1/dto:/mnt/ssd-1/xtra"
 #define CHUNK 4096 //indices handed to a thread at once
 #define MAX_THREADS 2048
 #define CHILDREN 256
@@ -246,12 +246,17 @@ static void verifyPosition(Board* b, Counters* c)
 	else
 		ownStatus = bestMove(children, nChildren, -own, &ownValue, &ownBest);
 
+	//If the score is G7 for either side without any other accrual, it is the same with an accrual of G7.5 or more: the side which gets G7 can still
+	//force it, and the other side can still avoid conceding more. The moves don't have to be searched again, only the probed value is checked
+
+	int settled = ownStatus == OK ? abs(ownValue.rmob) : 0;
+
 	for(int accrual = -RMOB_MAX_ACCRUAL; accrual <= RMOB_MAX_ACCRUAL; accrual++)
 	{
 		Value expected = ownValue, probed = {0, 0};
 		int best = ownBest, status = ownStatus;
 
-		if(nChildren && ((accrual > 0) ? (accrual >= own) : (-accrual > own)))
+		if(nChildren && ((accrual > 0) ? (accrual >= own) : (-accrual > own)) && (abs(accrual) >= settled))
 			status = bestMove(children, nChildren, accrual, &expected, &best);
 
 		c->states++;
