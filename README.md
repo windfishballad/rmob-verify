@@ -1,8 +1,8 @@
 # rmob-verify
 
-Checks reset mobility tablebases made by [rmobTB](../rmobTB). For every position of the files found, and for every accrual from -125 to 125, it generates all the legal moves, probes every resulting position, and checks that the probed value is the one of the best move.
+Checks reset mobility tablebases made by [rmobTB](https://github.com/windfishballad/rmobTB). For every position of the files found, and for every accrual from -125 to 125, it generates all the legal moves, probes every resulting position, and checks that the probed value is the one of the best move.
 
-It uses `rmobprobe.c` from [rmobProbe](../rmobProbe) to read the files, and the main move generator (`generate`) and the position index of rmobTB. The solver itself is not used.
+It uses `rmobprobe.c` from [rmobProbe](https://github.com/windfishballad/rmobProbe) to read the files, and the main move generator (`generate`) and the position index of rmobTB. The solver itself is not used.
 
 ## Build
 
